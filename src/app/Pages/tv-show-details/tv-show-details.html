@@ -1,0 +1,91 @@
+@if (tvShow) {
+<div class="tv-details-container">
+        <div class="tv-header"
+                [style.background-image]="'url('+MainPosterUrl + tvShow.backdrop_path + ')'"
+                (error)="onImageError($event)">
+                <div class="overlay"></div>
+
+                <div class="header-content">
+                        <img class="poster" [src]="PosterUrl + tvShow.poster_path"
+                                (error)="onImageError($event)" [alt]="tvShow.name">
+
+                        <div class="info">
+                                <h1>{{ tvShow.name }}</h1>
+                                <h5 class="tagline">{{ tvShow.tagline }}</h5>
+                                <p class="overview">{{ tvShow.overview }}</p>
+
+                                <div class="meta">
+                                        <span>Rate : {{ tvShow.vote_average | number:'1.1-1' }} <i
+                                                        class="fa-solid fa-star"></i> </span>
+                                        <span>Release Date : {{ tvShow.first_air_date }}</span>
+                                        <span> Duration : {{ tvShow.episode_run_time }} min</span>
+                                        <span> Status : {{ tvShow.status }}</span>
+                                        <span>Num Of Seasons : {{tvShow.number_of_seasons}}</span>
+                                        <span>Num Of Episodes : {{tvShow.number_of_episodes}}</span>
+                                </div>
+
+                                <div class="genres">
+                                        @for (genre of tvShow.genres; track genre.id) {
+                                        <span class="genre-pill">{{ genre.name }}</span>
+                                        }
+                                </div>
+
+
+                        </div>
+                </div>
+        </div>
+
+        @if (TvVideoKey) {
+        <section class="tvshow-video">
+                <div class="video-header">
+                        <h3> Official Trailer</h3>
+                </div>
+
+                <div class="container">
+                        <div class="video-frame">
+                                <div class="video-overlay"></div>
+                                <iframe class="trailer-video" [src]="TvShowUrl" frameborder="0" allowfullscreen
+                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+                                </iframe>
+                        </div>
+                </div>
+        </section>
+        }
+
+        @if (cast.length) {
+        <div class="section cast">
+                <h2>Cast</h2>
+                <div class="cast-list">
+                        
+                        @for (actor of cast.slice(0, 10); track $index) {
+                        <div class="cast-card" (click)="getActorId(actor.id)">
+                                <img [src]="actorProfileImageUrl + actor.profile_path" [alt]="actor.name"
+                                        (error)="onImageError($event)" />
+                                <h5>{{ actor.name }}</h5>
+                                <p>{{ actor.character }}</p>
+                        </div>
+                        }
+
+                </div>
+        </div>
+        }
+
+
+
+        
+
+        <div class="section">
+                @if (similarShows && similarShows.length > 0) {
+                <app-tv-show-category [title]="'Similar Tv Shows'" [tvList]="similarShows"></app-tv-show-category>
+                }
+                @if (recommendedShows && recommendedShows.length > 0) {
+                <app-tv-show-category [title]="'Recommended Tv Shows'"
+                        [tvList]="recommendedShows"></app-tv-show-category>
+                }
+
+        </div>
+
+        
+
+</div>
+}

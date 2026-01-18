@@ -1,0 +1,246 @@
+.page-container {
+        padding: 2rem;
+        color: #fff;
+        background: #0f0f0f;
+        min-height: 100vh;
+}
+
+.tvshows-categories {
+        padding: 1rem 0;
+        display: flex;
+        text-align: center;
+        justify-content: center;
+        align-items: center;
+        margin-top: 3rem;
+}
+
+.sub-nav {
+        width: 80%;
+        height: 3.5rem;
+        background-color: #141414;
+        display: flex;
+        border-radius: 1rem;
+        justify-content: space-between;
+        align-items: center;
+        text-align: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+}
+
+.sub-nav a {
+        cursor: pointer;
+        color: #e50914;
+        font-size: 1.2rem;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        position: relative;
+        transition: color 0.3s ease;
+}
+
+.sub-nav a:hover {
+        color: #fff;
+}
+
+.sub-nav a.active {
+        color: #fff !important;
+}
+
+.sub-nav a.active::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -4px;
+        width: 100%;
+        height: 2px;
+        background-color: #e50914;
+        border-radius: 2px;
+}
+
+@keyframes underline {
+        from {
+                width: 0;
+        }
+
+        to {
+                width: 100%;
+        }
+}
+
+.filters-section {
+        margin-top: .5rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+}
+
+.search-input {
+        flex: 1;
+        width: 55%;
+        padding: 0.7rem 1rem;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+        background-color: #1c1c1c;
+        color: #fff;
+}
+
+.filter-group {
+        width: 45%;
+        //display: flex;
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1rem;
+}
+
+.custom-select {
+        z-index: 10;
+        position: relative;
+        width: 100%;
+}
+
+.select-btn {
+        background-color: #1c1c1c;
+        color: #fff;
+        width: 100%;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        //border: 1px solid #e50914;
+        // background: #fff;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+}
+
+.select-dropdown {
+        position: absolute;
+        width: 100%;
+        background-color: #1c1c1c;
+        color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        margin-top: 6px;
+        list-style: none;
+        padding: 6px 0;
+        display: none;
+        max-height: 260px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: none;
+}
+
+.select-dropdown::-webkit-scrollbar {
+        display: none;
+}
+
+.custom-select:hover .select-dropdown {
+        display: block;
+}
+
+.select-dropdown li {
+        padding: 10px 14px;
+        cursor: pointer;
+        transition: background 0.2s;
+}
+
+.select-dropdown li:hover {
+        background: #e50914;
+        color: #fff;
+}
+
+
+.movies-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 1.5rem;
+}
+
+.no-results {
+        text-align: center;
+        color: #aaa;
+}
+
+.pagination-section {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 2rem;
+        gap: 1.5rem;
+}
+
+.page-btn {
+        background-color: #e50914;
+        border: none;
+        color: white;
+        border-radius: 6px;
+        padding: 0.6rem 1.2rem;
+        cursor: pointer;
+        transition: background-color 0.3s;
+}
+
+.page-btn:disabled {
+        background-color: #555;
+        cursor: not-allowed;
+}
+
+.page-btn:hover:not(:disabled) {
+        background-color: #f40612;
+}
+
+.page-info {
+        font-weight: 500;
+}
+
+@media (max-width: 960px) {
+        .sub-nav {
+                //width: 70%;
+                gap: 1.5rem;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                justify-content: space-between;
+                padding: 0 1rem;
+        }
+
+        .sub-nav::-webkit-scrollbar {
+                display: none;
+        }
+
+        .sub-nav a {
+                font-size: 1rem;
+                flex-shrink: 0;
+        }
+}
+
+@media (max-width: 700px) {
+        .tvshows-categories {
+                margin-top: 6rem;
+        }
+
+        .sub-nav {
+                width: 100%;
+                gap: 0.5rem;
+
+        }
+
+        .sub-nav a {
+                font-size: 0.9rem;
+                padding: 0.5rem 0;
+        }
+
+}
+
+@media (max-width: 560px) {
+        .search-input {
+                width: 100% !important;
+        }
+
+        .filter-group {
+                width: 100% !important;
+
+        }
+
+}

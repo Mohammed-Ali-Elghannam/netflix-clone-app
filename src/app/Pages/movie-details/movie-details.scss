@@ -1,0 +1,281 @@
+
+.movie-details-container {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  background-color: #121212;
+  height: 100%;
+}
+
+// ======= HEADER SECTION (MOVIE BANNER & INFO) ========
+.movie-header {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  padding: 4rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+}
+
+.movie-header .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  z-index: 1;
+}
+
+.header-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3rem;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.poster {
+  width: 300px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
+.info {
+  max-width: 700px;
+}
+
+.info h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.info .tagline {
+  font-style: italic;
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+
+.info .overview {
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+  color: #ddd;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  color: #bbb;
+}
+
+.genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.genre-pill {
+  background: rgba(229, 9, 20, 0.9);
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+// ======== VIDEO SECTION ========
+.movie-video {
+  padding: 2rem 2rem 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: #fff;
+}
+
+.video-header h3 {
+  font-size: 1.8rem;
+  border-left: 4px solid #e50914;
+  padding-left: 0.8rem;
+  margin-bottom: 1.2rem;
+  
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  margin: 1rem auto;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.8);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.video-frame:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 40px rgba(229, 9, 20, 0.5);
+}
+
+.trailer-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
+  display: block;
+}
+
+.video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 10%, transparent 80%);
+  pointer-events: none;
+}
+
+// ======== CAST SECTION ==========
+
+.movie-cast {
+  padding: 0.5rem 2rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.movie-cast h3 {
+  font-size: 1.8rem;
+  border-left: 4px solid #e50914;
+  padding-left: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.cast-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1.5rem;
+}
+
+.cast-card {
+  text-align: center;
+  background: #1c1c1c;
+  border-radius: 10px;
+  padding: 1rem;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.cast-card:hover {
+  transform: scale(1.05);
+}
+
+.cast-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 0.5rem;
+}
+
+.director {
+  color: #e50914;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+
+// ========= SIMILAR MOVIES SECTION ==========
+.similar-movies {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.category-title {
+  text-align: center;
+}
+
+.similar-movies h3 {
+  margin-bottom: 1.5rem;
+  color: #e50914;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+// ====== LOADING STATE ========
+.loading {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-top: 5rem;
+  color: #aaa;
+}
+
+// ======= RESPONSIVE STYLES ========
+@media (max-width: 992px) {
+  .movie-header {
+    padding: 3rem 1.5rem;
+    min-height: 70vh;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .poster {
+    margin-top: 2rem;
+    width: 250px;
+  }
+
+  .info {
+    text-align: center;
+    max-width: 90%;
+  }
+
+  .info h1 {
+    font-size: 2rem;
+  }
+
+  .info .overview {
+    font-size: 0.95rem;
+  }
+
+  .meta {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .movie-header {
+    padding: 2rem 1rem;
+    min-height: auto;
+  }
+
+  .poster {
+    margin-top: 6rem;
+    width: 180px;
+  }
+
+  .info h1 {
+    font-size: 1.5rem;
+  }
+
+  .info .tagline {
+    font-size: 0.9rem;
+  }
+
+  .info .overview {
+    font-size: 0.85rem;
+  }
+
+  .meta {
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .genres {
+    justify-content: center;
+  }
+}

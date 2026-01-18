@@ -1,0 +1,47 @@
+<div class="home-container">
+        <div class="banner">
+
+
+                @if (bannerMovie && bannerMovieVideoKey) {
+
+                <iframe class="banner-movie" [src]="bannerMovieUrl" frameborder="0">
+                </iframe>
+                }@else {
+                <img class="banner-img" [src]="IMAGE_BASE + bannerMovie?.poster_path" [alt]="bannerMovie?.title"
+                        (error)="onImageError($event)" />
+                }
+
+
+                <div class="banner-info">
+                        <h2 class="banner-title">{{ bannerMovie?.title }}</h2>
+                        <p class="banner-overview">{{ bannerMovie?.overview }}</p>
+
+                        <div class="banner-actions">
+                                <button (click)="goToMovie(bannerMovie!.id)" class="btn more-info">
+                                        More Info
+                                </button>
+                              
+                        </div>
+                </div>
+        </div>
+
+        <div class="movie-categories px-2">
+                <h2>Movies</h2>
+                <app-movie-category [title]="'TopRated'" [movieList]="topRatedMovies"></app-movie-category>
+
+                <app-movie-category [title]="'Trending'" [movieList]="popularMovies"></app-movie-category>
+
+                <app-movie-category [title]="'Now Playing'" [movieList]="nowPlayingMovies"></app-movie-category>
+
+                <app-movie-category [title]="'Up Coming'" [movieList]="upComingMovies"></app-movie-category>
+        </div>
+
+        <div class="tv-categories">
+                <h2>Tv-Shows</h2>
+
+                <app-tv-show-category [title]="'Trending'" [tvList]="trendingTvShows"></app-tv-show-category>
+                <app-tv-show-category [title]="'Top-Rated'" [tvList]="topRatedTvShows"></app-tv-show-category>
+                <app-tv-show-category [title]="'Popular'" [tvList]="popularTvShows"></app-tv-show-category>
+                <app-tv-show-category [title]="'Now-Playing'" [tvList]="nowPlayingTvShows"></app-tv-show-category>
+        </div>
+</div>

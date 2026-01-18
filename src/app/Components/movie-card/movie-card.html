@@ -1,0 +1,14 @@
+@if (movie) {
+<div class="movie-card" (click)="getMovieId(movie.id)">
+        <div class="movie-image">
+                <img [src]="IMAGE_BASE+movie.poster_path" [alt]="movie.title" (error)="onImageError($event)">
+                <div class="overlay">
+                        <div class="overlay-content">
+                                <h5 class="movie-title">{{ movie.title }}</h5>
+                                <p class="movie-date">{{ movie.release_date| date: 'yyyy' }}</p>
+                                <p class="movie-rate"> {{ movie.vote_average | number:'1.1-1' }} <i class="fa-solid fa-star"></i></p>
+                        </div>
+                </div>
+        </div>
+</div>
+}

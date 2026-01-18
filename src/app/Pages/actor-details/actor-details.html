@@ -1,0 +1,66 @@
+@if (actorDetails) {
+
+<div class="actor-details-container">
+
+        <div class="actor-header">
+                <img class="profile-pic" [src]="IMAGE_BASE + actorDetails.profile_path" [alt]="actorDetails.name"
+                        (error)="onImageError($event)" />
+
+                <div class="actor-info">
+                        <h1>{{ actorDetails.name }}</h1>
+
+                        <div class="meta">
+                                @if (actorDetails.birthday) {
+                                <p>
+
+                                        <strong>Date Of Birth : </strong> {{ actorDetails.birthday | date: 'longDate' }}
+                                </p>
+                                }
+
+                                @if (actorDetails.place_of_birth) {
+                                <p>
+                                        <strong>From : </strong> {{ actorDetails.place_of_birth }}
+                                </p>
+                                }
+                                <p>
+                                        <strong>Artworks Contribution : </strong> ( {{ knownFor.length }} ) Work
+                                </p>
+
+                        </div>
+
+                        @if (actorDetails.biography) {
+                        <p class="biography">
+                                {{ actorDetails.biography }}
+                        </p>
+                        }
+
+                </div>
+        </div>
+
+        @if (knownFor) {
+        <div class="known-for">
+                <h2>Works Known For</h2>
+
+                <div class="known-for-grid">
+                        @for (item of knownFor; track $index) {
+                        <div class="movie-card" (click)="goToItem(item)">
+                                <img [src]="IMAGE_BASE + item.poster_path" [alt]="item.title || item.name"
+                                        (error)="onImageError($event)" />
+                                <div class="overlay">
+                                        <div class="overlay-content">
+                                                <h3>{{ item.media_type}}</h3>
+                                                <h4>{{ item.title || item.name }}</h4>
+                                                <h4>{{ (item.release_date| date: 'yyyy') || (item.first_air_date | date:
+                                                        'yyyy') }}</h4>
+                                                <span> {{ item.vote_average | number: '1.1-1' }} <i class="fa-solid fa-star"></i></span>
+                                        </div>
+
+                                </div>
+                        </div>
+                        }
+                </div>
+        </div>
+        }
+
+</div>
+}

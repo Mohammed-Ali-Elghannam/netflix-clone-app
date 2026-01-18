@@ -6,6 +6,9 @@
 /out-tsc
 /bazel-out
 
+/src/environment/*.ts
+/src/app/Core/Constants/api-endpoints.ts
+
 # Node
 /node_modules
 npm-debug.log

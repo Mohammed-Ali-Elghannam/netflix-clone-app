@@ -1,0 +1,90 @@
+<div class="page-container">
+
+        <section class="tvshows-categories">
+                <nav class="sub-nav">
+                        @for (category of categories; track category) {
+                        <a [class.active]="activeCategory === category" (click)="setActive(category)">
+                                {{ category }}
+                        </a>
+                        }
+
+                </nav>
+        </section>
+
+        <section class="filters-section">
+                <input type="text" placeholder="Search for a Tv Show..." [(ngModel)]="searchTerm" (input)="onSearch()"
+                        class="search-input" />
+
+                <div class="filter-group">
+                        <div class="custom-select ">
+                                <button class="select-btn">
+                                        {{ selectedGenreName || 'All Categories' }}
+                                        <span class="arrow">▾</span>
+                                </button>
+
+                                <ul class="select-dropdown">
+                                        <li (click)="selectGenre('')">All Categories</li>
+                                        @for (genre of genres; track genre.id) {
+                                        <li (click)="selectGenre(genre.id.toString(), genre.name)">
+                                                {{ genre.name }}
+                                        </li>
+                                        }
+                                </ul>
+                        </div>
+
+                        <!-- <select [(ngModel)]="selectedGenre" (change)="onFilterChange()" class="filter-select">
+                                <option value="">All Categories</option>
+                                @for (genre of genres; track genre.id) {
+                                <option [value]="genre.id">{{ genre.name }}</option>
+                                }
+                        </select> -->
+
+                        <!-- <select [(ngModel)]="selectedYear" (change)="onFilterChange()" class="filter-select">
+                                <option value="">All Years</option>
+                                @for (year of years; track year) {
+                                <option [value]="year">{{ year }}</option>
+                                }
+                        </select> -->
+
+
+                        <div class="custom-select">
+                                <button class="select-btn">
+                                        {{ selectedYear || 'All Years' }}
+                                        <span class="arrow">▾</span>
+                                </button>
+
+                                <ul class="select-dropdown">
+                                        <li (click)="selectYear('')">All Years</li>
+                                        @for (year of years; track year) {
+                                        <li (click)="selectYear(year)">
+                                                {{ year }}
+                                        </li>
+                                        }
+                                </ul>
+                        </div>
+
+                </div>
+        </section>
+
+
+        <section class="movies-grid">
+                @if (tvShows.length > 0) {
+                @for (tvshow of tvShows; track tvshow.id) {
+                <app-tvshow-card [tv]="tvshow"></app-tvshow-card>
+                }
+                } @else {
+                <p class="no-results">No Tv-Shows found.</p>
+                }
+        </section>
+
+
+        <section class="pagination-section">
+                <button (click)="prevPage()" [disabled]="currentPage === 1" class="page-btn"> Prev</button>
+
+                <span class="page-info">Page {{ currentPage }} </span>
+
+                <button (click)="nextPage()" [disabled]="currentPage === totalPages || tvShows.length < 20"
+                        class="page-btn">Next </button>
+        </section>
+
+</div>

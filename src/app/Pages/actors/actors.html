@@ -1,0 +1,38 @@
+<div class="page-container">
+        <section class="filters-section">
+                <input type="text" placeholder="Search for a movie..." [(ngModel)]="searchTerm"
+                        (input)="onSearch()" class="search-input" />
+        </section>
+
+
+        <section class="actors-grid">
+                @if (actors.length > 0) {
+                @for (actor of actors; track actor.id) {
+                <div class="actor-card" (click)="showActorDetails(actor.id)">
+                        <div class="image-wrapper">
+                                <img [src]="actor.profile_path ? 'https://image.tmdb.org/t/p/w300' + actor.profile_path : '/imgs/warning-8908707_1280.png'"
+                                        [alt]="actor.name" (error)="onImageError($event)" />
+                        </div>
+
+                        <div class="actor-info">
+                                <h3>{{ actor.name }}</h3>
+                        </div>
+                </div>
+
+                }
+                } @else {
+                <p class="no-results">No Actors found.</p>
+                }
+        </section>
+
+
+        <section class="pagination-section">
+                <button (click)="prevPage()" [disabled]="currentPage === 1" class="page-btn"> Prev</button>
+
+                <span class="page-info">Page {{ currentPage }} </span>
+
+                <button (click)="nextPage()" [disabled]="currentPage === totalPages || actors.length < 20"
+                        class="page-btn">Next </button>
+        </section>
+
+</div>

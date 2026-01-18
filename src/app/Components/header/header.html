@@ -1,0 +1,26 @@
+<header class="navbar">
+        <div class="nav-left">
+                <img routerLink="/" [src]="logo" 
+                alt="App Logo" class="logo"  
+                loading="eager" 
+                />
+        </div>
+        <nav class="nav-links">
+                <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                        Home
+                </a>
+
+                <a routerLink="/tv-shows" routerLinkActive="active">
+                        TV Shows
+                </a>
+
+                <a routerLink="/movies" routerLinkActive="active">
+                        Movies
+                </a>
+                <a routerLink="/actors" routerLinkActive="active">
+                        Actors
+                </a>
+        </nav>
+
+
+</header>

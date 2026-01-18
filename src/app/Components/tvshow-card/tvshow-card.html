@@ -1,0 +1,15 @@
+<div class="tv-card" (click)="getTvShowId(tv.id)">
+  <div class="tv-image">
+    <img [src]="IMAGE_BASE + tv.poster_path" [alt]="tv.name" (error)="onImageError($event)"/>
+
+    <div class="overlay">
+      <div class="overlay-content">
+        <h5 class="tv-title">{{ tv.name }}</h5>
+        <p class="tv-date">{{ tv.first_air_date | date: 'yyyy' }}</p>
+        <p class="tv-rating"> {{ tv.vote_average | number: '1.1-1' }} <i class="fa-solid fa-star"></i></p>
+        
+      </div>
+    </div>
+  </div>
+</div>
+

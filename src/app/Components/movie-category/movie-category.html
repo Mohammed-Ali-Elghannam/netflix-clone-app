@@ -1,0 +1,20 @@
+
+<div class="movies-container pb-4 ms-4 me-4">
+  <h4 class="title ">{{ title }}</h4>
+
+  @if (movieList && movieList.length > 0) {
+    <owl-carousel-o [options]="carouselOptions">
+      @for (movie of movieList; track movie) {
+        <ng-template carouselSlide>
+          <app-movie-card [movie]="movie"></app-movie-card>
+        </ng-template>
+      }
+    </owl-carousel-o>
+  } @else {
+    <p>Loading...</p>
+  }
+</div>
+
+
+
+

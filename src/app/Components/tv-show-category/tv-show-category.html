@@ -1,0 +1,15 @@
+<div class="tvshows-container pb-4 ms-4 me-4">
+  <h4 class="title ">{{ title }}</h4>
+
+  @if (tvList && tvList.length > 0) {
+    <owl-carousel-o [options]="carouselOptions">
+      @for (tvShow of tvList; track tvShow) {
+        <ng-template carouselSlide>
+          <app-tvshow-card [tv]="tvShow"></app-tvshow-card>
+        </ng-template>
+      }
+    </owl-carousel-o>
+  } @else {
+    <p>Loading...</p>
+  }
+</div>
